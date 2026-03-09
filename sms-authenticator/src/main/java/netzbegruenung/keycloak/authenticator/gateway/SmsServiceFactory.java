@@ -34,6 +34,9 @@ public class SmsServiceFactory {
 			return (phoneNumber, message) ->
 				logger.infof("***** SIMULATION MODE ***** Would send SMS to %s with text: %s", phoneNumber, message);
 		} else {
+			if ("AWS".equalsIgnoreCase(config.get("transportmethod"))) {
+				return new AwsSmsService(config);
+			}
 			return new ApiSmsService(config);
 		}
 	}

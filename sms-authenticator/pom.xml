@@ -48,6 +48,11 @@
 			<artifactId>libphonenumber</artifactId>
 			<version>9.0.23</version>
 		</dependency>
+		<dependency>
+			<groupId>software.amazon.awssdk</groupId>
+			<artifactId>sns</artifactId>
+			<!-- Version is managed by the BOM -->
+		</dependency>
     </dependencies>
 
     <build>
@@ -74,6 +79,10 @@
 							<artifactSet>
 								<includes>
 									<include>com.googlecode.libphonenumber:libphonenumber</include>
+									<include>software.amazon.awssdk:sns</include>
+									<!-- this may be overkill, but want to ensure all awssdk dependencies 
+										are included in the jar -->
+									<include>software.amazon.awssdk:*</include>
 								</includes>
 							</artifactSet>
 							<filters>

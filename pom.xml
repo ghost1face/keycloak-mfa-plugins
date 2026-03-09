@@ -25,6 +25,7 @@
 		<maven.surefire.version>3.5.4</maven.surefire.version>
 		<!-- keep in sync with the version used by keycloak -->
 		<quarkus.version>3.27.0</quarkus.version>
+		<aws.sdk.sns.version>2.42.4</aws.sdk.sns.version>
 	</properties>
 
 	<dependencyManagement>
@@ -35,6 +36,13 @@
 				<version>${keycloak.version}</version>
 				<scope>import</scope>
 				<type>pom</type>
+			</dependency>
+			<dependency>
+				<groupId>software.amazon.awssdk</groupId>
+				<artifactId>bom</artifactId>
+				<version>${aws.sdk.sns.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
 			</dependency>
 		</dependencies>
 	</dependencyManagement>
